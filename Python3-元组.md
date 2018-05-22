@@ -61,3 +61,41 @@
       File "test.py", line 8, in <module>
         print (tup)
     NameError: name 'tup' is not defined
+
+### 元组运算符
+    与字符串一样，元组之间可以使用 + 号和 * 号进行运算。
+    这就意味着他们可以组合和复制，运算后会生成一个新的元组。
+
+    Python 表达式                   结果                 描述
+    len((1, 2, 3))                 3                    计算元素个数
+    (1,2,3)+(4,5,6)                (1, 2, 3, 4, 5, 6)	连接
+    ('Hi!',)*4               ('Hi!','Hi!','Hi!','Hi!')  复制
+    3 in (1, 2, 3)                 True                 元素是否存在
+    for x in (1,2,3):print(x,)     1 2 3                迭代
+
+### 元组索引，截取
+    因为元组也是一个序列，所以我们可以访问元组中的指定位置的元素，
+    也可以截取索引中的一段元素，如下所示：
+
+    元组：
+    L = ('Google', 'Taobao', 'Runoob')
+
+    Python 表达式      结果                 描述
+    L[2]              'Runoob'             读取第三个元素
+    L[-2]             'Taobao'             反向读取；读取倒数第二个元素
+    L[1:]             ('Taobao', 'Runoob') 截取元素，从第二个开始后的所有元素。
+
+### 元组内置函数
+    Python元组包含了以下内置函数
+
+    序号  方法及描述                  实例
+     1    len(tuple)                 tuple1 = ('Google', 'Runoob', 'Taobao')
+          计算元组元素个数             len(tuple1)  #输出结果为:3
+     2    max(tuple)                 tuple2 = ('5', '4', '8')
+          返回元组中元素最大值         max(tuple2)  #输出结果为:'8'
+     3    min(tuple)
+          返回元组中元素最小值。
+     4    tuple(seq)                 list1= ['Google', 'Taobao', 'Runoob', 'Baidu']
+          将列表转换为元组。           tuple1=tuple(list1)
+                                     tuple1    #('Google', 'Taobao', 'Runoob', 'Baidu')
+  
