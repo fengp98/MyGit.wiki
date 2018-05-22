@@ -12,3 +12,54 @@
     也可如此创建字典：
     dict1 = { 'abc': 456 };
     dict2 = { 'abc': 123, 98.6: 37 };
+
+### 访问字典里的值
+    把相应的键放入到方括号中，如下实例:
+    #!/usr/bin/python3
+    dict ={'Name':'Runoob','Age': 7, 'Class': 'First'}
+    print ("dict['Name']:", dict['Name'])
+    print ("dict['Age']: ", dict['Age'])
+
+    以上实例输出结果：
+    dict['Name']:  Runoob
+    dict['Age']:  7
+
+    如果用字典里没有的键访问数据，会输出错误如下：
+    #!/usr/bin/python3
+    dict = {'Name': 'Runoob', 'Age': 7, 'Class': 'First'};
+    print ("dict['Alice']: ", dict['Alice'])
+    以上实例输出结果：
+    Traceback (most recent call last):
+      File "test.py", line 5, in <module>
+        print ("dict['Alice']: ", dict['Alice'])
+    KeyError: 'Alice'
+
+### 修改字典
+    向字典添加新内容的方法是增加新的键/值对，修改或删除已有键/值对如下实例:
+
+    dict={'Name':'Runoob','Age':7,'Class':'First'}
+    dict['Age']=8;               #更新 Age
+    dict['School']="菜鸟教程"     #添加信息
+    print("dict['Age']: ", dict['Age'])
+    print ("dict['School']:", dict['School']) 
+    
+    以上实例输出结果：
+    dict['Age']:8
+    dict['School']:菜鸟教程
+
+### 删除字典元素
+    能删单一的元素也能清空字典，清空只需一项操作。
+    显示删除一个字典用del命令，如下实例：
+    #!/usr/bin/python3
+    dict={'Name':'Runoob','Age':7,'Class':'First'}
+    del dict['Name'] # 删除键 'Name'
+    dict.clear()     # 清空字典
+    del dict         # 删除字典
+    print ("dict['Age']: ", dict['Age'])
+    print ("dict['School']: ", dict['School'])
+   
+    但这会引发一个异常，因为用执行 del 操作后字典不再存在：
+    Traceback (most recent call last):
+      File "test.py", line 9, in <module>
+        print ("dict['Age']: ", dict['Age'])
+    TypeError: 'type' object is not subscriptable
