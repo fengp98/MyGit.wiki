@@ -91,10 +91,13 @@
     序号  方法及描述                  实例
      1    len(tuple)                 tuple1 = ('Google', 'Runoob', 'Taobao')
           计算元组元素个数             len(tuple1)  #输出结果为:3
+
      2    max(tuple)                 tuple2 = ('5', '4', '8')
           返回元组中元素最大值         max(tuple2)  #输出结果为:'8'
+
      3    min(tuple)
           返回元组中元素最小值。
+
      4    tuple(seq)                 list1= ['Google', 'Taobao', 'Runoob', 'Baidu']
           将列表转换为元组。           tuple1=tuple(list1)
                                      tuple1    #('Google', 'Taobao', 'Runoob', 'Baidu')
