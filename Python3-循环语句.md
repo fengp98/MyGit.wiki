@@ -141,27 +141,25 @@
     -10
     -40
     -70
-
-您可以结合range()和len()函数以遍历一个序列的索引,如下所示:
-
-实例
->>>a = ['Google', 'Baidu', 'Runoob', 'Taobao', 'QQ']
->>> for i in range(len(a)):
-...     print(i, a[i])
-... 
-0 Google
-1 Baidu
-2 Runoob
-3 Taobao
-4 QQ
->>>
+***
+    您可以结合range()和len()函数以遍历一个序列的索引,如下所示:
+***
+    a = ['Google', 'Baidu', 'Runoob', 'Taobao', 'QQ']
+    for i in range(len(a)):
+         print(i, a[i])
+    输出结果: 
+    0 Google
+    1 Baidu
+    2 Runoob
+    3 Taobao
+    4 QQ
+***
 还可以使用range()函数来创建一个列表：
-
-实例
->>>list(range(5))
-[0, 1, 2, 3, 4]
->>>
-break和continue语句及循环中的else子句
+***
+    list(range(5))
+    [0, 1, 2, 3, 4]
+***
+### break和continue语句及循环中的else子句
 break 语句可以跳出 for 和 while 的循环体。如果你从 for 或 while 循环中终止，任何对应的循环 else 块将不执行。 实例如下：
 
 实例
