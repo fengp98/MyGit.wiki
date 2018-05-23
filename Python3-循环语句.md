@@ -158,36 +158,36 @@
 ***
     list(range(5))
     [0, 1, 2, 3, 4]
-***
+*****
 ### break和continue语句及循环中的else子句
     break 语句可以跳出 for 和 while 的循环体。如果你从 for 或 while 循环中终止，
           任何对应的循环 else 块将不执行。 实例如下：
-***    for letter in 'Runoob':     # 第一个实例
-       if letter == 'b':
-          break
-       print ('当前字母为 :', letter)
-***  
-var = 10                    # 第二个实例
-while var > 0:              
-   print ('当期变量值为 :', var)
-   var = var -1
-   if var == 5:
-      break
+    for letter in 'Runoob':     # 第一个实例
+    if letter == 'b':
+        break
+    print ('当前字母为 :', letter)
  
-print ("Good bye!")
-执行以上脚本输出结果为：
+    var = 10                    # 第二个实例
+    while var > 0:              
+       print ('当期变量值为 :', var)
+       var = var -1
+       if var == 5:
+          break
+     print ("Good bye!")
 
-当前字母为 : R
-当前字母为 : u
-当前字母为 : n
-当前字母为 : o
-当前字母为 : o
-当期变量值为 : 10
-当期变量值为 : 9
-当期变量值为 : 8
-当期变量值为 : 7
-当期变量值为 : 6
-Good bye!
+    执行以上脚本输出结果为：
+    当前字母为 : R
+    当前字母为 : u
+    当前字母为 : n
+    当前字母为 : o
+    当前字母为 : o
+    当期变量值为 : 10
+    当期变量值为 : 9
+    当期变量值为 : 8
+    当期变量值为 : 7
+    当期变量值为 : 6
+    Good bye!
+*****
 continue语句被用来告诉Python跳过当前循环块中的剩余语句，然后继续进行下一轮循环。
 
 实例
