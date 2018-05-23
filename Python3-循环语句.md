@@ -160,16 +160,13 @@
     [0, 1, 2, 3, 4]
 ***
 ### break和continue语句及循环中的else子句
-break 语句可以跳出 for 和 while 的循环体。如果你从 for 或 while 循环中终止，任何对应的循环 else 块将不执行。 实例如下：
-
-实例
-#!/usr/bin/python3
- 
-for letter in 'Runoob':     # 第一个实例
-   if letter == 'b':
-      break
-   print ('当前字母为 :', letter)
-  
+    break 语句可以跳出 for 和 while 的循环体。如果你从 for 或 while 循环中终止，
+          任何对应的循环 else 块将不执行。 实例如下：
+***    for letter in 'Runoob':     # 第一个实例
+       if letter == 'b':
+          break
+       print ('当前字母为 :', letter)
+***  
 var = 10                    # 第二个实例
 while var > 0:              
    print ('当期变量值为 :', var)
