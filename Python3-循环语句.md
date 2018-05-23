@@ -73,30 +73,25 @@
     
     Python loop循环实例：
 ***
-    >>>languages = ["C", "C++", "Perl", "Python"] 
-    >>> for x in languages:
-    ...     print (x)
-    ... 
+    languages = ["C", "C++", "Perl", "Python"] 
+    for x in languages:
+         print (x)
     C
     C++
     Perl
     Python
-    >>>
 ***
-以下 for 实例中使用了 break 语句，break 语句用于跳出当前循环体：
-
-实例
-#!/usr/bin/python3
- 
-sites = ["Baidu", "Google","Runoob","Taobao"]
-for site in sites:
-    if site == "Runoob":
-        print("菜鸟教程!")
-        break
-    print("循环数据 " + site)
-else:
-    print("没有循环数据!")
-print("完成循环!")
+    以下 for 实例中使用了 break 语句，break 语句用于跳出当前循环体：
+    sites = ["Baidu", "Google","Runoob","Taobao"]
+    for site in sites:
+        if site == "Runoob":
+            print("菜鸟教程!")
+            break
+        print("循环数据 " + site)
+    else:
+        print("没有循环数据!")
+    print("完成循环!")
+***
 执行脚本后，在循环到 "Runoob"时会跳出循环体：
 
 循环数据 Baidu
