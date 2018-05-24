@@ -134,6 +134,7 @@
     34,55
     55,89
     89,144
+
 ***
     第二种没有yield时，函数只是简单执行，没有返回迭代器f。这里的迭代器可以用生成l列表来理解一下：
     l = [i for i in range(0,15)]
@@ -209,6 +210,7 @@
 
     print(next(it)) #2
     print(type(next(it))) #<class 'tuple'>
+
 ***
     def get():
         m = 0
