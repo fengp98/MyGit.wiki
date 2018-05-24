@@ -104,7 +104,6 @@
             print('%d,%d' % (a,b))
             counter += 1
     f = fibonacci(10,0) # f 是一个迭代器，由生成器返回生成
-
     while True:
         try:
             print (next(f), end=" ")
@@ -140,7 +139,6 @@
             print('%d,%d' % (a,b))
             counter += 1
     f = fibonacci(10,0) # f 是一个迭代器，由生成器返回生成
-
     while True:
         try:
             print (next(f), end=" ")
@@ -173,7 +171,9 @@
     <generator object <genexpr> at 0x104b6f258>
     for g in m:
         print(g,end=', ')
-    
+
+****
+    输出结果:    
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
     这里的m就像上面的f一样，是迭代器。
     
