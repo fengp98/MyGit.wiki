@@ -239,3 +239,162 @@
     70
     60
     50
+***
+### 匿名函数
+    python 使用 lambda 来创建匿名函数。
+
+    所谓匿名，意即不再使用 def 语句这样标准的形式定义一个函数。
+
+    lambda 只是一个表达式，函数体比 def 简单很多。
+    lambda的主体是一个表达式，而不是一个代码块。仅仅能在lambda表达式中封装有限的逻辑进去。
+    lambda 函数拥有自己的命名空间，且不能访问自己参数列表之外或全局命名空间里的参数。
+    虽然lambda函数看起来只能写一行，却不等同于C或C++的内联函数，后者的目的是调用小函数时不
+    占用栈内存从而增加运行效率。
+    
+***
+    lambda 函数的语法只包含一个语句，如下：
+    lambda [arg1 [,arg2,.....argn]]:expression
+***
+    如下实例：
+    #可写函数说明
+    sum = lambda arg1, arg2: arg1 + arg2
+*** 
+    #调用sum函数
+    print ("相加后的值为 : ", sum( 10, 20 ))
+    print ("相加后的值为 : ", sum( 20, 20 ))
+
+    以上实例输出结果：
+    相加后的值为 :  30
+    相加后的值为 :  40
+### return语句
+    return [表达式] 语句用于退出函数，选择性地向调用方返回一个表达式。
+    不带参数值的return语句返回None。之前的例子都没有示范如何返回数值，
+    以下实例演示了 return 语句的用法：
+***
+    #可写函数说明
+    def sum( arg1, arg2 ):
+       #返回2个参数的和."
+       total = arg1 + arg2
+       print ("函数内 : ", total)
+       return total
+***
+    #调用sum函数
+    total = sum( 10, 20 )
+    print ("函数外 : ", total)
+    
+    以上实例输出结果：
+    函数内 :  30
+    函数外 :  30
+***
+### 变量作用域
+    Python 中，程序的变量并不是在哪个位置都可以访问的，访问权限决定于这个变量是在哪里赋值的。
+
+    变量的作用域决定了在哪一部分程序可以访问哪个特定的变量名称。Python的作用域一共有4种，分别是：
+***
+    L （Local） 局部作用域
+    E （Enclosing） 闭包函数外的函数中
+    G （Global） 全局作用域
+    B （Built-in） 内建作用域
+    以 L –> E –> G –>B 的规则查找，即：在局部找不到，便会去局部外的局部找（例如闭包），再找不到就会去全局找，再者去内建中找。
+
+    x = int(2.9)  # 内建作用域
+ 
+    g_count = 0  # 全局作用域
+    def outer():
+        o_count = 1  # 闭包函数外的函数中
+        def inner():
+            i_count = 2  # 局部作用域
+***
+    Python 中只有模块（module），类（class）以及函数（def、lambda）才会引入新的作用域，
+    其它的代码块（如 if/elif/else/、try/except、for/while等）是不会引入新的作用域的，
+    也就是说这些语句内定义的变量，外部也可以访问，如下代码：
+
+    if True:
+        msg = 'I am from Runoob'
+    
+    msg
+    'I am from Runoob'
+    
+    实例中 msg 变量定义在 if 语句块中，但外部还是可以访问的。
+***
+    如果将 msg 定义在函数中，则它就是局部变量，外部不能访问：
+
+    def test():
+        msg_inner = 'I am from Runoob'
+***    
+    msg_inner
+    Traceback (most recent call last):
+      File "<stdin>", line 1, in <module>
+    NameError: name 'msg_inner' is not defined
+    从报错的信息上看，说明了 msg_inner 未定义，无法使用，因为它是局部变量，只有在函数内可以使用。
+***
+#### 全局变量和局部变量
+    定义在函数内部的变量拥有一个局部作用域，定义在函数外的拥有全局作用域。
+
+    局部变量只能在其被声明的函数内部访问，而全局变量可以在整个程序范围内访问。
+    调用函数时，所有在函数内声明的变量名称都将被加入到作用域中。如下实例：
+***
+    total = 0 # 这是一个全局变量
+    #可写函数说明
+    def sum( arg1, arg2 ):
+        #返回2个参数的和."
+        total = arg1 + arg2 # total在这里是局部变量.
+        print ("函数内是局部变量 : ", total)
+        return total
+***
+    #调用sum函数
+    sum( 10, 20 )
+    print ("函数外是全局变量 : ", total)
+    以上实例输出结果：
+
+    函数内是局部变量 :  30
+    函数外是全局变量 :  0
+***
+#### global 和 nonlocal关键字
+    当内部作用域想修改外部作用域的变量时，就要用到global和nonlocal关键字了。
+
+    以下实例修改全局变量 num：
+***
+    num = 1
+    def fun1():
+        global num  # 需要使用 global 关键字声明
+        print(num) 
+        num = 123
+        print(num)
+    fun1()
+    以上实例输出结果：
+    1
+    123
+***
+    如果要修改嵌套作用域（enclosing 作用域，外层非全局作用域）中的变量则需要 nonlocal 关键字了，如下实例：
+***
+    def outer():
+        num = 10
+        def inner():
+            nonlocal num   # nonlocal关键字声明
+            num = 100
+            print(num)
+        inner()
+        print(num)
+    outer()
+***   
+    以上实例输出结果：
+    100
+    100
+***
+    另外有一种特殊情况，假设下面这段代码被运行：
+    a = 10
+    def test():
+        a = a + 1
+        print(a)
+    test()
+***
+    以上程序执行，报错信息如下：
+
+    Traceback (most recent call last):
+      File "test.py", line 7, in <module>
+        test()
+      File "test.py", line 5, in test
+        a = a + 1
+    UnboundLocalError: local variable 'a' referenced before assignment
+    错误信息为局部作用域引用错误，因为 test 函数中的 a 使用的是局部，未定义，无法修改。
