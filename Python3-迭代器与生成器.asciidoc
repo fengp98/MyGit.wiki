@@ -80,6 +80,7 @@
            print (next(f), end=" ")
        except StopIteration:
            sys.exit()
+
 ***
 
    执行以上程序，输出结果如下：
