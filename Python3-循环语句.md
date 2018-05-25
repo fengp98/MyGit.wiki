@@ -38,6 +38,7 @@
 ***
 #### while 循环使用 else 语句
     在 while … else 在条件语句为 false 时执行 else 的语句块：
+    else是当while循环都执行完了,执行一次else语句块.
 ****
     count = 0
     while count < 5:
