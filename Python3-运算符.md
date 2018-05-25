@@ -1,5 +1,5 @@
 ## Python3 运算符
-
+![运算符](test/text/fuzhiyunsuan.jpg)
 ### 赋值运算符:
     以下假设变量a为10，变量b为20：
 
