@@ -248,11 +248,38 @@
     50
 ***
     #函数模拟一个学生进行自我介绍,但是具体内容不清楚
-    
+    # 把args看做一个list
     def stu( *args):
-        pass
+        print('Hello,大家好,我自我介绍一下,简单说两句:')
+        # type函数作用是检测变量的类型
+        print(type(args))
+        for item in args:
+            print(item)
 
-    
+    stu('liuying', 18, '北京大通州区', 'wangxiaojing', 'single')
+    stu('周大神')
+***
+#### 收集参数之关键字参数
+    把关键字参数按字典(dict)格式存入收集参数
+    语法:
+        def func( **kwargs):   #kwargs是约定俗成的参数名,可以任意
+            func_body
+        #调用:
+        func(p1=v1,p2=v2...)
+    调用的时候,把多余的关键字参数放入kwargs
+    访问kwargs需要按字典模式访问
+***
+    例:
+    def stu( **kwargs):
+        print('Hello,大家好,我自我介绍一下,简单说两句:')
+        # type函数作用是检测变量的类型
+        print(type(kwargs))
+        # 以字典的方式访问参数
+        for k,v in kwargs.items()
+            print(k,'---',v)
+    stu(name='liuying', age=19, addr='北京大通州区',lover='wangxiaojing',work='teacher')
+    print('*'*20)
+    stu(name='周大神')
 ### 匿名函数
     python 使用 lambda 来创建匿名函数。
 
@@ -279,6 +306,31 @@
     以上实例输出结果：
     相加后的值为 :  30
     相加后的值为 :  40
+***
+#### 收集参数混合调用的顺序问题
+    收集参数,关键字参数,普通参数可以混合使用
+    使用规则就是,普通参数和关键字参数优先处理
+    定义的时候一般找普通参数,关键字参数,收集参数tuple,收集参数dict
+***
+    例:
+    def stu(name,age,hobby='没有',*args, **kwargs):
+        print('Hello 大家好')
+        print('我叫{0},我今年{1}岁了.'.format(name,age))
+        if hobby == '没有':
+            print('我没有爱好,不好意思')
+        else:
+            print('我的爱好是{0}'.format(hobby))
+        print('*'*20)
+        for i in args:
+            print(i)
+        print('#' * 30)
+        for k,v in kwargs:
+            print(k,'---',v)
+        
+    # 开始调用函数
+    name = 'liuying'
+    age = 19
+    stu(name,age)
 ### return语句
     return [表达式] 语句用于退出函数，选择性地向调用方返回一个表达式。
     不带参数值的return语句返回None。之前的例子都没有示范如何返回数值，
