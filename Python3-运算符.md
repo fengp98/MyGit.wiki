@@ -172,4 +172,4 @@
     >>> hex(a)
     '0x3c'
 
-![赋值运算符](test/text/fuzhiyunsuan.jpg)
+    ![赋值运算符](test/text/fuzhiyunsuan.jpg)
