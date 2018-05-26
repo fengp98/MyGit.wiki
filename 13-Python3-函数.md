@@ -331,6 +331,16 @@
     name = 'liuying'
     age = 19
     stu(name,age)
+***
+#### 收集参数的解包
+    把参数放入list或者dict中,直接把list/dict的值放入收集参数中
+    语法:看实例
+    def stu(*args):
+        print('哈哈哈哈')
+        for i in args:
+            print(i)
+    # 调用函数:
+    stu('abcdef',192,21,'cmon')
 ### return语句
     return [表达式] 语句用于退出函数，选择性地向调用方返回一个表达式。
     不带参数值的return语句返回None。之前的例子都没有示范如何返回数值，
