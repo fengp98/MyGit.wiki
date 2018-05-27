@@ -92,6 +92,4 @@
             print ("你输入的数字可以整除 3，但不能整除 2")
         else:
             print  ("你输入的数字不能整除 2 和 3")
-
-### 
-    [如何理解if __name__ == '__main__':](http://blog.konghy.cn/2017/04/24/python-entry-program/)
+[如何理解if __name__ == '__main__':](http://blog.konghy.cn/2017/04/24/python-entry-program/)
