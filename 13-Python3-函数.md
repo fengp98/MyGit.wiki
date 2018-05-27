@@ -343,6 +343,59 @@
             print(i)
     # 调用函数:
     stu('abcdef',192,21,'cmon')
+***
+#### 超复杂混合参数混用记：
+***
+    从形参角度：
+    def foo(x,*args,a=4,**kwargs):　　#使用默认参数时，注意默认参数的位置要在args之后kwargs之前
+        print(x)
+        print(a)
+        print(args)
+        print(kwargs)
+
+    foo(1,5,6,7,8,y=2,z=3)  #调用函数，不修改默认参数
+    1  #x的值
+    4  #a的值
+    (5, 6, 7, 8)   #*args的值
+    {'y': 2, 'z': 3}    ##kwargs的值
+***
+    def foo(x,a=4,*args,**kwargs):　　##注意：当需要修改默认参数时，要调整默认参数的位置，要放在args之前即可，但不可放在开头。
+        print(x)
+        print(a)
+        print(args)
+        print(kwargs)
+
+    foo(1,9,5,6,7,8,y=2,z=3)    #调用函数，修改默认参数a为9
+    1   #x的值
+    9   #被修改后a的值
+    (5, 6, 7, 8)    #args的值
+    {'y': 2, 'z': 3}    #kwargs的值
+***
+    从实参角度上讲:
+***
+    def foo(x,*args,a=4,**kwargs):  #使用默认参数时，注意默认参数的位置要在args之后kwargs之前
+        print(x)
+        print(a)
+        print(args)
+        print(kwargs)
+    #调用
+    foo(1,*(5,6,7,8),**{"y":2,"z":3})   #调用函数，不改默认参数
+    1   #x的值
+    4   #默认a的值
+    (5, 6, 7, 8)    #args的值
+    {'y': 2, 'z': 3}    #kwargs的值
+***
+    def foo(x,a=4,*args,**kwargs):  #注意：当需要修改默认参数时，要调整默认参数的位置，要放在args之前，但不可放在开头
+        print(x)
+        print(a)
+        print(args)
+        print(kwargs)
+
+    foo(1,9,10,*(5,6,7,8),**{"y":2,"z":3})  #调用函数，修改默认参数a为9
+    1   #x的值
+    9   #修改默认参数a后的值
+    (10, 5, 6, 7, 8)    #args的值
+    {'y': 2, 'z': 3}    #kwargs的值
 ### return语句
     return [表达式] 语句用于退出函数，选择性地向调用方返回一个表达式。
     不带参数值的return语句返回None。之前的例子都没有示范如何返回数值，
