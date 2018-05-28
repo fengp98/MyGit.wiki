@@ -416,6 +416,19 @@
     函数内 :  30
     函数外 :  30
 ***
+#### 函数文档
+    文档的写法:
+    在函数内开始的第一行使用三引号字符串定义符,特定的格式如下:
+    def stu(name,age,*args):
+        '''
+        这里是文档
+        '''
+        函数语句
+***
+    文档的查看方法:
+    help(stu)
+    或者是:    _doc_
+    stu._doc_
 ### 变量作用域
     Python 中，程序的变量并不是在哪个位置都可以访问的，访问权限决定于这个变量是在哪里赋值的。
 
@@ -530,3 +543,46 @@
         a = a + 1
     UnboundLocalError: local variable 'a' referenced before assignment
     错误信息为局部作用域引用错误，因为 test 函数中的 a 使用的是局部，未定义，无法修改。
+***
+### globals,locals函数
+    可以通过这两个函数显示出局部变量和全局变量
+***
+    a = 1
+    b = 2
+    def fuc(c,d):
+        e = 111
+        print('Locals={0}'.format(locals()))
+        print('Globals={0}'.format(globals()))
+    fun(100,200)   # 调用函数
+***
+### eval()函数
+    把一个字符串当成表达式来执行,返回表达式执行后的结果.
+    语法:  eval(string_code, globals=None, locals=None)
+    例如:
+    x = 100
+    y = 200
+    z1 = x + y
+    z2 = eval('x+y')
+### exec()函数
+    跟eval()一样,但是不返回结果
+    语法: eval(string_code, globals=None, locals=None)
+    x = 100
+    y = 200
+    z1 = x + y
+    z2 = exec("print('x+y:',x+y)")
+    print(z1)
+    print(z2)
+***
+### 递归函数
+    函数直接或者间接调用自身
+    优点:简洁,理解容易
+    缺点:对递归尝试有限制,消耗资源大,递归深度最多限制到12层,超出会报错.
+    例如:
+    x=0
+    def fun():
+        global x
+        x += 1
+        print(x)
+        fun()    # 调用自己
+    #下面调用函数
+    fun()
