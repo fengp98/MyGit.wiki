@@ -29,14 +29,11 @@
  
     print ("list1[0]:",list1[0])        #输出:list1[0]:Google
     print ("list2[1:5]:",list2[1:5])    #输出:list2[1:5]:[2, 3, 4, 5]
+    print (lsit2(1:6:2))                #输出:[2, 4, 6]
 
 
 ### 更新列表
     你可以对列表的数据项进行修改或更新，你也可以使用append()方法来添加列表项，如下所示：
-
-    实例(Python 3.0+)
-    #!/usr/bin/python3
- 
     list = ['Google', 'Runoob', 1997, 2000]  
     print ("第三个元素为 : ", list[2])        #输出:第三个元素为 :  1997
     list[2] = 2001
@@ -61,7 +58,7 @@
     3 in [1,2,3]        True                      元素是否存在于列表中
     for x in [1,2,3]
     print(x, end=" ")   1 2 3                     迭代
-
+  
 ### 列表截取与拼接
     列表截取与字符串操作类型，如下所示：
     L=['Google', 'Runoob', 'Taobao']
@@ -114,3 +111,12 @@
     9     list.sort(cmp=None, key=None, reverse=False)   对原列表进行排序
     10    list.clear()       清空列表
     11    list.copy()        复制列表
+### 利用id()判断列表生成数据的来源
+    l =[3, 4, 5, 16, 17, 35, 88]
+    ll = l[:]
+    lll = l
+    # 如果两个id值一样,则表明分片产生的列表是使用的同一地址同一份数据
+    # 否则,表明分片是重新生成了一分数据,即一个新的列表,然后把数值拷贝到新列表中
+    print(id(l))
+    print(id(ll)) 
+    print(id(lll))
